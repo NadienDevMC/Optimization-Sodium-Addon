@@ -104,6 +104,10 @@ public final class OsaConfig {
         return clientReady() && CLIENT.startup.timer;
     }
 
+    public static boolean joinTimerChatEnabled() {
+        return !clientReady() || CLIENT.startup.joinChat;
+    }
+
     public static boolean entityCullingEnabled() {
         return clientReady() && CLIENT.entityCulling.enabled;
     }
@@ -427,6 +431,7 @@ public final class OsaConfig {
 
         public static final class Startup {
             public boolean timer = true;
+            public boolean joinChat = true;
         }
 
         public static final class MathOptions {
