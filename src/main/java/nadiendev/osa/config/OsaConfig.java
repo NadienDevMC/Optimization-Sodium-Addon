@@ -75,6 +75,10 @@ public final class OsaConfig {
         return clientReady() && CLIENT.startup.timer;
     }
 
+    public static boolean joinTimerChatEnabled() {
+        return !clientReady() || CLIENT.startup.joinChat;
+    }
+
     public static boolean hideReloadOverlay() {
         return clientReady() && CLIENT.reload.hideOverlay;
     }
@@ -374,6 +378,7 @@ public final class OsaConfig {
 
         public static final class StartupSettings {
             public boolean timer = true;
+            public boolean joinChat = true;
         }
 
         public static final class Reload {

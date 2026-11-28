@@ -50,6 +50,7 @@ public class SodiumOptions implements ConfigEntryPoint {
                                 .addOption(toggle(builder, "gpu_leak_fix", () -> c.gpu.leakFix, v -> c.gpu.leakFix = v, true)))
                         .addOptionGroup(group(builder)
                                 .addOption(toggle(builder, "startup_timer", () -> c.startup.timer, v -> c.startup.timer = v, true))
+                                .addOption(toggle(builder, "join_timer_chat", () -> c.startup.joinChat, v -> c.startup.joinChat = v, true))
                                 .addOption(toggle(builder, "reload_hide_overlay", () -> c.reload.hideOverlay, v -> c.reload.hideOverlay = v, true))
                                 .addOption(toggle(builder, "reload_counter", () -> c.reload.counter, v -> c.reload.counter = v, true))
                                 .addOption(toggle(builder, "reload_profile", () -> c.reload.profile, v -> c.reload.profile = v, true)))
