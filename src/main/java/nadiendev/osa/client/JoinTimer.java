@@ -102,10 +102,12 @@ public final class JoinTimer {
         OptimizerSodiumAddon.LOG.info("[OSA] ===== Tiempo de entrada al servidor: {} =====", secs(total));
         for (String l : lines) OptimizerSodiumAddon.LOG.info("[OSA]   {}", l);
 
-        mc.player.displayClientMessage(Component.literal("[OSA] Entraste en " + secs(total) + " (detalle en logs/latest.log)")
-                .withStyle(ChatFormatting.AQUA), false);
-        for (String l : lines) {
-            mc.player.displayClientMessage(Component.literal("  " + l).withStyle(ChatFormatting.GRAY), false);
+        if (nadiendev.osa.OsaConfig.joinTimerChatEnabled()) {
+            mc.player.displayClientMessage(Component.literal("[OSA] Entraste en " + secs(total) + " (detalle en logs/latest.log)")
+                    .withStyle(ChatFormatting.AQUA), false);
+            for (String l : lines) {
+                mc.player.displayClientMessage(Component.literal("  " + l).withStyle(ChatFormatting.GRAY), false);
+            }
         }
 
         connectStart = -1;
