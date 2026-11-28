@@ -71,6 +71,10 @@ public final class OsaConfig {
         return clientReady() && CLIENT.startup.timer;
     }
 
+    public static boolean joinTimerChatEnabled() {
+        return !clientReady() || CLIENT.startup.joinChat;
+    }
+
     public static boolean fastMathConfigured() {
         return clientReady() && CLIENT.math.fastMath;
     }
@@ -381,6 +385,7 @@ public final class OsaConfig {
 
         public static final class Startup {
             public boolean timer = true;
+            public boolean joinChat = true;
         }
 
         public static final class MathOptions {
