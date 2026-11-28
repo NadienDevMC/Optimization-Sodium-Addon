@@ -1,4 +1,20 @@
-## 1.0.3 - 2026-11-02
+# ⚡ Optimizer Sodium Addon — Changelog
+
+## 🚀 [1.0.4-1.21.1] 28/11/2026 00:39
+
+### Additions
+- Option "Join time in chat" (Sodium settings > General, or `joinChat` in the config file) to stop showing in the chat how long joining a world or server took and each step. It is on by default and the time is always written to the log.
+
+### Fixes
+-
+
+### Changes
+-
+
+### Lineas de codigo cambiadas
++26 −6
+
+## 🚀 [1.0.3-1.21.1] 02/11/2026
 
 - Fixed a black screen while joining a server that sends a resource pack: with the loading screen hidden, the screen underneath is now drawn during the reload.
 - Armor stands are no longer limited by amount, because many servers use them as models and only the entities near you are loaded anyway. They now follow the general entity culling, by distance and behind blocks.
@@ -9,7 +25,7 @@
 - Spanish translations for the Sodium and Chloride settings that were missing.
 - Chloride: the toggle that disables every particle now turns them off one by one, like the Particle List screen does.
 
-## 1.0.1 - 2026-11-01
+## 🚀 [1.0.1-1.21.1] 01/11/2026
 
 - Resource reloads: the Mojang loading screen is no longer drawn on reloads (resource packs, language, F3+T), a timer shows how long the reload takes, and a report in the log lists the slowest listeners. /osareload prints the last time in the chat.
 - Automatic tuning: detects your hardware on first launch and fills in only the graphics settings you have not changed. /osatune applies a profile on demand.
@@ -21,7 +37,7 @@
 - Improved grass and snow: steps of grass, podzol and mycelium join visually. Off by default.
 - Translations are now generated with datagen.
 
-## 1.0.0 - 2026-10-31
+## 🚀 [1.0.0-1.21.1] 31/10/2026
 
 First release for NeoForge 1.21.1.
 

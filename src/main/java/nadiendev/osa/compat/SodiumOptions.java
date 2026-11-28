@@ -63,6 +63,7 @@ public class SodiumOptions implements ConfigEntryPoint {
                                 .addOption(toggle(builder, "compact_preview_fix", c.compactMachinesPreviewFix, true)))
                         .addOptionGroup(group(builder)
                                 .addOption(toggle(builder, "startup_timer", c.startupTimer, true))
+                                .addOption(toggle(builder, "join_timer_chat", c.joinTimerChat, true))
                                 .addOption(toggle(builder, "reload_hide_overlay", c.reloadHideOverlay, true))
                                 .addOption(toggle(builder, "reload_counter", c.reloadCounter, true))
                                 .addOption(toggle(builder, "reload_profile", c.reloadProfile, true)))

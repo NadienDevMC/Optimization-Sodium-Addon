@@ -90,7 +90,7 @@ jobs:
           FORCE=false
           if [[ "$COMMIT_MESSAGE" =~ \[curseforge(\ (alpha|beta|release))?\ force\] ]]; then FORCE=true; fi
 
-          CHANGELOG=$(awk -v v="$MOD_VERSION" '/^## /{ if (found) exit; if (index($0, "## " v " ") == 1 && $0 !~ /\(Español\)/) found=1 } found' CHANGELOG.md)
+          CHANGELOG=$(awk -v v="$MOD_VERSION" '/^## /{ if (found) exit; if (index($0, "## 🚀 [" v "-") == 1 && $0 !~ /\(Español\)/) found=1 } found' CHANGELOG.md)
           [ -n "$CHANGELOG" ] || CHANGELOG="Optimizer Sodium Addon $MOD_VERSION for $LOADER_NAME $MC."
 
           tag="curseforge-$LOADER-$MC-$MOD_VERSION"

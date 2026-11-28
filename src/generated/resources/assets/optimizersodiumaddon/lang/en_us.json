@@ -69,6 +69,8 @@
   "optimizersodiumaddon.option.skip_broken_blocks.tooltip": "If a block from a mod breaks while a chunk is being drawn, only that block is skipped and the error is written to the log, instead of crashing the game. The block may look missing until the mod is fixed.",
   "optimizersodiumaddon.option.startup_timer": "Startup timer",
   "optimizersodiumaddon.option.startup_timer.tooltip": "Shows on the title screen, for a few seconds, how long the game took to start. The time is always written to the log.",
+  "optimizersodiumaddon.option.join_timer_chat": "Join time in chat",
+  "optimizersodiumaddon.option.join_timer_chat.tooltip": "After joining a world or server, shows in the chat how long it took and each step. The time is always written to the log.",
   "optimizersodiumaddon.option.xp_distance": "Experience orb distance",
   "optimizersodiumaddon.option.xp_distance.tooltip": "Maximum distance in blocks to draw experience orbs.",
   "optimizersodiumaddon.option.xp_max": "Experience orbs drawn",

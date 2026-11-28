@@ -69,6 +69,8 @@
   "optimizersodiumaddon.option.skip_broken_blocks.tooltip": "Si un bloque de un mod se rompe mientras se dibuja un chunk, se omite solo ese bloque y el error se escribe en el log, en vez de cerrar el juego. El bloque puede verse ausente hasta que se arregle el mod.",
   "optimizersodiumaddon.option.startup_timer": "Contador de arranque",
   "optimizersodiumaddon.option.startup_timer.tooltip": "Muestra en la pantalla de título, durante unos segundos, cuánto tardó el juego en arrancar. El tiempo siempre se escribe en el log.",
+  "optimizersodiumaddon.option.join_timer_chat": "Tiempo de entrada en el chat",
+  "optimizersodiumaddon.option.join_timer_chat.tooltip": "Al entrar a un mundo o servidor, muestra en el chat cuánto tardó y cada etapa. El tiempo siempre se escribe en el log.",
   "optimizersodiumaddon.option.xp_distance": "Distancia de orbes de experiencia",
   "optimizersodiumaddon.option.xp_distance.tooltip": "Distancia máxima en bloques para dibujar orbes de experiencia.",
   "optimizersodiumaddon.option.xp_max": "Orbes de experiencia dibujados",
