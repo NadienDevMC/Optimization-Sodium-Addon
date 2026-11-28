@@ -70,6 +70,10 @@ public final class OsaConfig {
         return clientReady() && CLIENT.startupTimer.get();
     }
 
+    public static boolean joinTimerChatEnabled() {
+        return !clientReady() || CLIENT.joinTimerChat.get();
+    }
+
     public static boolean fastMathConfigured() {
         return clientReady() && CLIENT.fastMath.get();
     }
@@ -238,6 +242,7 @@ public final class OsaConfig {
         public final ModConfigSpec.IntValue cullOcclusionRecheckMs;
         public final ModConfigSpec.IntValue cullOcclusionBudget;
         public final ModConfigSpec.BooleanValue startupTimer;
+        public final ModConfigSpec.BooleanValue joinTimerChat;
         public final ModConfigSpec.BooleanValue betterGrass;
         public final ModConfigSpec.ConfigValue<List<? extends String>> betterGrassBlocks;
         public final ModConfigSpec.BooleanValue skipBrokenBlocks;
@@ -336,6 +341,8 @@ public final class OsaConfig {
             b.comment("Arranque del juego").push("startup");
             startupTimer = b.comment("Mostrar en la pantalla de titulo cuanto tardo el juego en arrancar, durante unos segundos. El tiempo siempre se escribe en el log.")
                     .define("timer", true);
+            joinTimerChat = b.comment("Mostrar en el chat cuanto tardo la entrada al mundo o servidor y cada etapa. El tiempo siempre se escribe en el log.")
+                    .define("joinChat", true);
             b.pop();
 
             b.comment("Terreno").push("terrain");
