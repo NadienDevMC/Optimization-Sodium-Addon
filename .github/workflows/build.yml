@@ -53,11 +53,13 @@ jobs:
           ls dist
 
       - name: Create Tag
+        if: ${{ !startsWith(github.event.head_commit.message, '[modrinth') }}
         run: |
           git tag v${{ steps.mod_props.outputs.release_version }}
           git push origin v${{ steps.mod_props.outputs.release_version }}
 
       - name: Create GitHub Release
+        if: ${{ !startsWith(github.event.head_commit.message, '[modrinth') }}
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.mod_props.outputs.release_version }}
@@ -129,3 +131,61 @@ jobs:
           echo
           git tag "$tag"
           git push origin "$tag"
+
+      - name: Publish to Modrinth
+        if: ${{ contains(github.event.head_commit.message, '[curseforge') || startsWith(github.event.head_commit.message, '[modrinth') }}
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          MOD_VERSION: ${{ steps.mod_props.outputs.mod_version }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MODRINTH_TOKEN" ] || [ -z "$MODRINTH_PROJECT_ID" ]; then
+            echo "::warning::Not published to Modrinth: add the MODRINTH_TOKEN secret and the MODRINTH_PROJECT_ID variable to the repository"
+            exit 0
+          fi
+          MC="26.2"
+          LOADER="fabric"
+          LOADER_NAME="Fabric"
+          API="https://api.modrinth.com/v2"
+          AGENT="NadienDevMC/Optimization-Sodium-Addon"
+
+          RELEASE_TYPE=release
+          if [[ "$COMMIT_MESSAGE" =~ \[(curseforge|modrinth)\ (alpha|beta|release)\] ]]; then RELEASE_TYPE="${BASH_REMATCH[2]}"; fi
+
+          CHANGELOG=$(awk -v v="$MOD_VERSION" '/^## /{ if (found) exit; if (index($0, "## 🚀 [" v "-") == 1) found=1 } found' CHANGELOG.md)
+          [ -n "$CHANGELOG" ] || CHANGELOG="Optimizer Sodium Addon $MOD_VERSION for $LOADER_NAME $MC."
+
+          project=$(curl -sS --fail-with-body -A "$AGENT" -H "Authorization: $MODRINTH_TOKEN" "$API/project/$MODRINTH_PROJECT_ID" | jq -r '.id')
+
+          versions=$(curl -sS --fail-with-body -A "$AGENT" -H "Authorization: $MODRINTH_TOKEN" "$API/project/$project/version")
+          if jq -e --arg mc "$MC" --arg loader "$LOADER" --arg v "$MOD_VERSION" \
+            'any(.[]; (.game_versions | index($mc)) and (.loaders | index($loader))
+              and ((.version_number | split("[^0-9.]+"; "") | index($v)) or any(.files[]; .filename | contains("-" + $v + "-"))))' \
+            <<< "$versions" > /dev/null; then
+            echo "$LOADER_NAME $MC $MOD_VERSION is already on Modrinth, not uploading it again"
+            exit 0
+          fi
+
+          jar=$(ls build/libs/*.jar | grep -v -- '-sources' | head -n1)
+          name=$(basename "$jar" .jar)
+          dependencies='[{"project_id":"P7dR8mSH","dependency_type":"required"},{"project_id":"AANobbMI","dependency_type":"optional"}]'
+
+          data=$(jq -nc \
+            --arg project "$project" \
+            --arg name "$name" \
+            --arg number "$MC-$MOD_VERSION-$LOADER" \
+            --arg changelog "$CHANGELOG" \
+            --arg type "$RELEASE_TYPE" \
+            --arg mc "$MC" \
+            --arg loader "$LOADER" \
+            --argjson dependencies "$dependencies" \
+            '{project_id: $project, name: $name, version_number: $number, changelog: $changelog,
+              version_type: $type, game_versions: [$mc], loaders: [$loader], dependencies: $dependencies,
+              featured: false, file_parts: ["file"], primary_file: "file"}')
+
+          echo "Uploading $jar to Modrinth as a $RELEASE_TYPE for $LOADER_NAME $MC"
+          curl -sS --fail-with-body -X POST "$API/version" -A "$AGENT" \
+            -H "Authorization: $MODRINTH_TOKEN" \
+            --form-string "data=$data" -F "file=@$jar;type=application/java-archive"
